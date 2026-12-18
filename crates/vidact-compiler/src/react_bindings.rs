@@ -298,24 +298,18 @@ impl<'s> ReactBindings<'s> {
                 return Some(name);
             }
         }
-        for name in [
+        [
             "preconnect",
             "prefetchDNS",
             "preinit",
             "preinitModule",
             "preload",
             "preloadModule",
-        ] {
-            if self.is_named_expression_from(
-                &call.callee,
-                name,
-                &self.dom_named,
-                &self.dom_namespaces,
-            ) {
-                return Some(name);
-            }
-        }
-        None
+        ]
+        .into_iter()
+        .find(|&name| {
+            self.is_named_expression_from(&call.callee, name, &self.dom_named, &self.dom_namespaces)
+        })
     }
 
     pub(crate) fn is_server_framework_call(&self, call: &CallExpression<'_>) -> bool {

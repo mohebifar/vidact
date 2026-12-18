@@ -237,17 +237,16 @@ pub fn compile_surgical_module_with_ir_and_options(
         );
         return Err(diagnostics);
     }
-    if options.feature_enabled(CompilerFeature::DependencySource) {
-        if let Err(mut diagnostics) =
+    if options.feature_enabled(CompilerFeature::DependencySource)
+        && let Err(mut diagnostics) =
             normalize_nested_primitive_hooks(&allocator, &mut parsed.program)
-        {
-            crate::source_maps::remap_diagnostics(
-                &mut diagnostics,
-                &canonical_sources,
-                &canonical_maps,
-            );
-            return Err(diagnostics);
-        }
+    {
+        crate::source_maps::remap_diagnostics(
+            &mut diagnostics,
+            &canonical_sources,
+            &canonical_maps,
+        );
+        return Err(diagnostics);
     }
     let semantic = SemanticBuilder::new()
         .with_build_nodes(true)
@@ -2898,7 +2897,7 @@ fn transform_context_declarator<'a>(
         .expect("spread arguments were rejected");
     if hook == ContextHook::Use
         && !options.feature_enabled(CompilerFeature::Async)
-        && is_obvious_promise_expression(&context)
+        && is_obvious_promise_expression(context)
     {
         return Err(
             unsupported("use(promise) requires the `async` compiler feature")

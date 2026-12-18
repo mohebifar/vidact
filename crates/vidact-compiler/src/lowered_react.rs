@@ -799,10 +799,10 @@ fn normalize_react_hook_aliases<'a>(
             let Some(initializer) = declarator.init.as_ref() else {
                 continue;
             };
-            if is_inline_hook_fallback(initializer, scoping, &BTreeSet::new()) {
-                if let Some(symbol) = identifier.symbol_id.get() {
-                    inline_fallbacks.insert(symbol);
-                }
+            if is_inline_hook_fallback(initializer, scoping, &BTreeSet::new())
+                && let Some(symbol) = identifier.symbol_id.get()
+            {
+                inline_fallbacks.insert(symbol);
             }
         }
     }
